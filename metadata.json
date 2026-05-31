@@ -1,0 +1,8 @@
+{
+  "name": "Google Reserve Integration & Payments",
+  "description": "An end-to-end simulation and management dashboard for Google Reserve API integrations, complete with atomic slot-locking, Stripe payment orchestration, 3DS/SCA, and asynchronous queues.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
