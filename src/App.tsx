@@ -35,6 +35,7 @@ import { LogsViewer } from './components/LogsViewer';
 import { StripeDashboard } from './components/StripeDashboard';
 import { TutorAssistant } from './components/TutorAssistant';
 import { ContactsManager } from './components/ContactsManager';
+import { CalendarSyncManager } from './components/CalendarSyncManager';
 
 export default function App() {
   // Telemetry state
@@ -71,7 +72,7 @@ export default function App() {
   } | null>(null);
 
   // Active control tab
-  const [rightPanelTab, setRightPanelTab] = useState<'db' | 'redis' | 'stripe' | 'queue' | 'contacts' | 'ai'>('db');
+  const [rightPanelTab, setRightPanelTab] = useState<'db' | 'redis' | 'stripe' | 'queue' | 'contacts' | 'calendar' | 'ai'>('db');
 
   // Interactive 3DS secure block
   const [scaPendingBooking, setScaPendingBooking] = useState<Booking | null>(null);
@@ -673,6 +674,13 @@ export default function App() {
                   Google Contacts
                 </button>
                 <button
+                  onClick={() => setRightPanelTab('calendar')}
+                  className={`px-3 py-1 text-xs font-semibold rounded transition-colors flex items-center ${rightPanelTab === 'calendar' ? 'bg-[#1e293b] text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+                >
+                  <Calendar className="h-3 w-3 mr-1 text-slate-500" />
+                  Google Calendar
+                </button>
+                <button
                   onClick={() => setRightPanelTab('ai')}
                   className={`px-3 py-1 text-xs font-semibold rounded transition-colors flex items-center ${rightPanelTab === 'ai' ? 'bg-[#1e293b] text-white' : 'text-slate-600 hover:bg-slate-100'}`}
                 >
@@ -862,6 +870,13 @@ export default function App() {
                   email: customerEmail,
                   phone: customerPhone
                 }}
+              />
+            )}
+
+            {rightPanelTab === 'calendar' && (
+              <CalendarSyncManager 
+                bookings={bookings}
+                onSyncComplete={() => fetchTelemetry()}
               />
             )}
 

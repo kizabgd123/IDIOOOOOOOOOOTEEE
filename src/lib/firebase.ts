@@ -25,8 +25,9 @@ setPersistence(auth, browserSessionPersistence).catch((err) => {
 });
 
 const provider = new GoogleAuthProvider();
-// Google Contacts Scopes
+// Google Contacts and Calendar Scopes
 provider.addScope('https://www.googleapis.com/auth/contacts');
+provider.addScope('https://www.googleapis.com/auth/calendar');
 
 let isSigningIn = false;
 let cachedAccessToken: string | null = null;
